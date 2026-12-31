@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>哑铃燃脂塑形 · 7天动作课表</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ead7da">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2a1c21">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="claude:search" content="7天哑铃燃脂塑形动作课程表。点选路线图上的某一天查看热身、训练A到E和放松动作，点字条打卡。剪贴拼贴与彩色节点路线图风格。">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ead7da;--card:#f7f3ec;--ink:#1c1416;--head:#3d232b;--rose:#843a50;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a1c21;--card:#38272d;--ink:#f7eef0;--head:#f7e3e8;--rose:#f0a3b8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a1c21;--card:#38272d;--ink:#f7eef0;--head:#f7e3e8;--rose:#f0a3b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:480px;margin:auto;padding:28px 16px 40px;text-align:center}
+h1{margin:0;font:900 2.1rem/1.2 "Noto Serif SC",serif;color:var(--head)}
+.script{font:1.6rem "Ma Shan Zheng",KaiTi,cursive;color:var(--rose);margin:4px 0 14px}
+.map{position:relative;height:420px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:0 16;vector-effect:non-scaling-stroke}
+.node{position:absolute;transform:translate(-50%,-50%);min-width:148px;padding:8px 14px;border:2px solid #000;border-radius:40px;box-shadow:0 4px 0 #000;color:#141014;font:600 .9rem "Noto Serif SC",serif;cursor:pointer;white-space:nowrap}
+.node small{display:block;font:700 .7rem sans-serif}
+.node[aria-pressed="true"]{outline:4px solid var(--rose);outline-offset:5px}
+button:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+#day{background:var(--card);border-radius:24px;padding:22px 12px;margin-top:20px}
+h2{margin:0;font:900 1.4rem "Noto Serif SC",serif}
+#count{margin:6px 0 0;font-size:.85rem}
+section{position:relative;padding-top:34px}
+section::before{content:"";position:absolute;top:4px;left:50%;height:28px;border-left:5px dotted currentColor;opacity:.6}
+h3{display:inline-block;margin:0 0 12px;padding:5px 18px;border:2px solid #000;border-radius:30px;box-shadow:0 3px 0 #000;color:#141014;font-size:.95rem}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
+.w{border:0;padding:9px 14px;font-size:1.05rem;line-height:1.4;box-shadow:0 2px 5px #0003;cursor:pointer;max-width:100%}
+.w:nth-child(odd){transform:rotate(-1.8deg)}.w:nth-child(even){transform:rotate(1.5deg)}
+.s0{background:#f48c7c;color:#1c1416;font-family:"Noto Serif SC",serif;font-weight:600}
+.s1{background:#fffdfb;color:#1c1416;font-family:"Ma Shan Zheng",KaiTi,cursive;font-size:1.3rem}
+.s2{background:#151112;color:#fff;font-weight:700}
+.s3{background:#cfe0fb;color:#1c1416;font-weight:900}
+.s4{background:#fdf0c8;color:#1c1416;font-family:"Noto Serif SC",serif;font-weight:900}
+.s5{background:#b25268;color:#fff;font-weight:700}
+.s6{background:#e4ebdf;color:#1c1416;font-family:"Noto Serif SC",serif;font-weight:600}
+.w[aria-pressed="true"]{text-decoration:line-through 3px;opacity:.45}
+footer{margin-top:20px;font:1.2rem "Ma Shan Zheng",KaiTi,cursive;color:var(--rose)}
+</style>
+</head>
+<body>
+<main>
+<h1>哑铃燃脂塑形</h1>
+<p class="script">7天动作课表</p>
+<nav class="map" id="map" aria-label="选择训练日"><svg viewBox="0 0 100 420" preserveAspectRatio="none" aria-hidden="true"><path d="M27 35L73 93L27 151L73 209L27 267L73 325L35 385"/></svg></nav>
+<div id="day" aria-live="polite"></div>
+<footer>练完一个动作，点一下字条</footer>
+</main>
+<script>
+// 每天：标题|热身|A|B|C|D|E|放松；同一阶段的多行用 ; 分开
+const D=[
+"全身流动唤醒|三角式/扭转式;脊柱卷动/扭转;侧弓步/扭转|挤压卷腹/快速拍打;挺身式|侧撑上腿摆动|侧弓步架式深蹲/硬拉式;侧弓步单边拉背/提拉推举|单膝跪地推拉;弓步蹲推举|单边拉/单边摆动|婴儿式;弓步式",
+"后链与划船启动|弓步式前后滑动;侧弓步滑动;弓步式转体|四足后蹬推起;俯身后拉抬起/抬腿|桥式摆腿;桥式顶髋/哑铃摆动|侧板撑抬腿/侧举挤压;侧卷腹|双哑铃划船/飞机式蹬起;双哑铃反向飞鸟/飞机式飞鸟|下蹲/后交叉蹲/二头弯举;下蹲/后撤步蹲/手臂前平举|婴儿式;侧弓步式;侧弓步扭转式",
+"臀腿激活建立|站立脊柱卷动/宽姿站立脊柱摆动;侧弓步开髋/反向支撑|侧卧蚌式/侧撑蚌式开合|四足位对侧开合;高位支撑单腿蹬收|后撤弓步抬膝/二头肌弯举;弓步蹲肩上架式/肩上推举|螃蟹行走/前平举;单腿站立斜向伸展|相扑深蹲/哑铃弯举&推举;行走burpee|鸽子式;前屈;胸椎伸展",
+"上下肢整合|侧弓步伸展;弓步伸展;三角式伸展;牛猫式|四足位多侧多向收缩;侧卧蚌式/侧撑蚌式开合|俯卧挺身/手臂回拉;高位支撑交替收腿|半蹲姿交替转体/前平举;深蹲推举/深蹲推举外展|弓步蹲/二头弯举/飞机式;侧弓步蹲/前平举|侧板撑转体;单膝跪地夹臂俯卧撑|鸽子式;前屈;躺式呼吸",
+"核心与推举基础|山式;弓步伸展;侧弓步|转体卷腹/直腿转体卷腹;侧板撑转体|俯卧对侧抬手脚;双腿摆动/支撑|侧弓步/侧弓步推举;弓步蹲/弓步蹲推举|深蹲推举;后撤弓步抬膝|单膝跪三头肌伸展/弓步三头肌伸展;相扑蹲/手臂绕环|坐姿反向伸展;前屈式;鸽子式",
+"核心稳定强化|弓步伸展;侧弓步伸展;蛙式|仰卧快速拍打/伸展;平板式交替抬腿|四足位对侧抬起;跪地俯卧撑|后撤弓步二头弯举/收腿拉背;侧弓步前平举/收回上举|侧撑蹲推摆动;侧卧双腿摆动|相扑蹲/手臂交替二头弯举;借力推举|侧弓步脊柱扭转;鸽子式;前屈式",
+"启动阶段整合|山式;站式;三角式|仰卧交替点地/转体/伸直;侧支撑顶起旋转;俯卧挺身/双腿摆动|单腿臀桥式/单腿摆动;四足位单腿摆动|后撤弓步二头弯举/上举;爬行俯卧撑;俯卧双手后拉/双腿摆动|蹲姿哑铃摆动/蹲姿上举;俯卧撑/四肢抬起;魔鬼推举;相扑深蹲/提踵相扑深蹲|侧平举/侧平举侧抬腿;反向飞鸟/单腿后抬;反向提拉/单腿后抬|弓步式;弓步转体;鸽子式"
+].map(s=>s.split("|"));
+const C=["#fc97b7","#4fa9f5","#f2d426","#e88547","#8bcc5e","#c9a9fb","#f48c7c"];
+const N=["热身准备","主体训练 A","主体训练 B","主体训练 C","主体训练 D","主体训练 E","放松恢复"];
+const P=[[27,35],[73,93],[27,151],[73,209],[27,267],[73,325],[35,385]];
+let done={},cur=0;
+try{done=JSON.parse(localStorage.getItem("done"))||{};cur=+localStorage.getItem("day")||0}catch(e){}
+const save=()=>{try{localStorage.setItem("done",JSON.stringify(done));localStorage.setItem("day",cur)}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x||"";return e};
+const nodes=D.map((d,i)=>{const b=el("button","node",d[0]);b.prepend(el("small","","DAY "+(i+1)));b.style.cssText=`left:${P[i][0]}%;top:${P[i][1]}px;background:${C[i]}`;b.onclick=()=>{cur=i;save();show();day.scrollIntoView({behavior:"smooth"})};map.append(b);return b});
+const day=document.getElementById("day");
+function show(){
+  nodes.forEach((n,i)=>n.setAttribute("aria-pressed",i==cur));
+  const count=el("p","");count.id="count";day.replaceChildren(el("h2","",D[cur][0]),count);
+  let k=0;
+  const tally=()=>count.textContent=`第 ${cur+1} 天，已完成 ${day.querySelectorAll('.w[aria-pressed="true"]').length} / ${k}`;
+  N.forEach((name,i)=>{
+    const s=el("section",""),h=el("h3","",name),w=el("div","words");h.style.background=C[i];
+    D[cur][i+1].split(";").forEach(m=>{
+      const id=cur+"-"+k,b=el("button","w s"+k%7,m);k++;
+      b.setAttribute("aria-pressed",!!done[id]);
+      b.onclick=()=>{done[id]=!done[id];b.setAttribute("aria-pressed",done[id]);save();tally()};
+      w.append(b)});
+    s.append(h,w);day.append(s)});
+  tally();
+}
+show();
+</script>
+</body>
+</html>
